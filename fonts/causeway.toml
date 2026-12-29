@@ -1,0 +1,31 @@
+# A wide grotesque for titles, products and signs: long level curves, everything cut flat.
+name = "Causeway"
+
+[form]
+y = "curved"
+Q = "below"                        # it leaves the counter clear: four reviewers of six liked it better than one drawn through the bowl or laid along the line (22 Dec 2026)
+
+[number]
+# skeleton: wide in both cases, a large x-height
+X = 540
+C = 706
+A = 716
+T = -196
+o = [590, 600]
+n = [520, 558]
+O = [812, 820]
+# curves: full and closed
+k = 0.63
+flat = 0.05
+ap = 0
+spine = 8
+# colour
+V = [94, 158]                    # a Regular strong enough for letters this wide: at 90 its text looked pale (panel, 22 Dec 2026)
+H = [79, 116]                      # level strokes, with the upright ones. The Bold's are thinner than before: at 120 the whites of its a, s, & and G were tight (0.215 of the x-height now: panel, 22 Dec 2026)
+fit = [0.86, 0.90]                 # letters so wide need less between them: at 0.92 and 0.96 text of 16 and 20 px fell apart (panel, 22 Dec 2026)
+
+[specimen]
+idea = "A wide, flat sans serif for big words and long horizons."
+words = ["Night ferry", "Harbour", "Every 40 minutes", "Low tide, 5:17", "Last crossing 23:15"]
+accent = "#1f4fd8"
+text = "Twice a day the road to the island goes under. The tables on the post give the safe hours to the minute, and each summer somebody trusts a watch instead, and sits on the roof of a car until the boat comes. It is 3.2 kilometres across. Halfway there is a hut on stilts with a bench, a blanket and a telephone that has one number. “Which of you was driving?” is how the coastguard answers it."

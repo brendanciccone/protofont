@@ -1,0 +1,37 @@
+# An early grotesque: small lowercase under wide capitals, and ends cut on a slope.
+name = "Ropewalk"
+
+[form]
+a = "tailed"
+t = "cut"
+y = "curved"
+
+[number]
+# skeleton: a small x-height, round capitals, narrower square ones
+X = 480
+C = 716
+A = 744
+T = -214
+o = [484, 528]
+O = [706, 746]                     # round, and still wider than B, R and S, by less than before: at 728 and 0.87 a line of capitals was uneven (panel, 22 Dec 2026)
+caps = 0.90
+# endings: cut on a slope
+ap = 0.3
+cut = 28
+spine = 12                         # a calm s: steeper, its middle is a slide (22 Dec 2026)
+k = 0.575
+# colour: level strokes visibly thinner, the counters leaning a little
+V = [97, 157]                      # at 100 its text read as a Medium (panel, 22 Dec 2026)
+H = [68, 103]                      # the Bold's are thinner than before: at 106 the whites of its a, s, & and G were tight (0.215 of the x-height now: panel, 22 Dec 2026)
+stress = 10
+fit = [0.97, 1.06]                 # the Bold a little looser than the Regular: its text ran darker and closed up at 16 px (panel, 22 Dec 2026)
+n = [424, 476]
+
+[italic]
+long_f = false                     # an f that runs on below the line crowded the y beside it (panel, 22 Dec 2026)
+
+[specimen]
+idea = "An early grotesque: a small lowercase beside round capitals."
+words = ["Quay & Co. Ltd", "Marine stores", "Rigging, sailcloth, tar", "Estab. 1893", "Wharf 9"]
+accent = "#8a5a00"
+text = "A rope is made walking backwards. The spinner ties a bundle of hemp at the waist, hooks the end to a wheel that a boy turns, and goes off down the shed feeding the yarn out between two fingers, 300 metres to the far wall. Three of these, twisted, make a strand, and three strands a rope. “You never see where you are going,” the old hands say, “only where you have been.” The last one was made here on 30 June 1971."

@@ -1,0 +1,37 @@
+# A wide squared grotesque: every round a long soft rectangle, from the a to the 9.
+name = "Pitlane"
+
+[form]
+Q = "cross"                        # a level tail was taken for part of the bowl, and one below it was weak for so wide a letter (panel, 22 Dec 2026)
+
+[number]
+# skeleton: as wide as the engine draws, large and low
+X = 540
+C = 694
+A = 708
+T = -196                           # at -178 the Bold's g left only a thin line of white above its tail (panel, 22 Dec 2026)
+o = [588, 600]
+n = [526, 558]
+O = [790, 802]
+caps = 0.98                        # nearly one width for all capitals, as the squared round ones ask
+# curves and endings: nearly square, cut level, closed
+k = 0.76
+flat = 0.34
+ap = 0
+spine = 4                          # the s's middle lies almost level, as the a's and the e's do
+# colour: even
+V = [76, 141]                      # wide letters look lighter: at 74 a paragraph was pale beside its Bold (panel, 22 Dec 2026)
+H = [71, 105]                      # at 112 the whites of the Bold's a, e and s were slots (panel, 22 Dec 2026)
+fit = [0.90, 0.93]                 # wide letters carry their own white: at 1 a line falls apart
+
+[black]
+H = 122                            # heavier, the counters of a, e and s are slots (panel, 22 Dec 2026)
+
+[width]
+ampersand = 1.08                   # its bowls are as square as the rest only with room (panel, 22 Dec 2026)
+
+[specimen]
+idea = "A wide squared sans serif for big words, dials and screens."
+words = ["Final lap 57", "Slipstream", "Grid 14, box now", "1:26.345", "Night race"]
+accent = "#1f5fae"
+text = "At 2:40 in the morning the circuit is loudest where nobody sits. Cars come in with one headlamp and leave with two, on four new tyres and 110 litres heavier. The pit wall talks in numbers: lap 214, gap 9.6, rain in eleven minutes. “Box this lap,” says the radio, and forty people who have been leaning on things stand up. It takes 31 seconds. Then the lights go away down the straight, and everyone finds something to lean on again."

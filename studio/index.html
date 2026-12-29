@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Protofont studio</title>
+<meta name="claude:search" content="A studio for making an original sans serif font. Describe what the font is for and Claude proposes three designs, drawn live in the page; pick one, shape it with sliders or by telling Claude what to change, then make and download a finished variable font. Yellow brief band, white stage, black control panel. Also called a font maker, type design tool or typeface generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f4f4f1);--dim:light-dark(#595959,#a8a7a2);--rule:light-dark(#dcdcdc,#383838);--sun:#ffd21f;--ui:ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2;margin:0}
+h3{font-size:16px;margin:22px 0 2px;font-weight:600}
+p{margin:0;max-width:66ch}
+svg{display:block;width:100%;overflow:visible;fill:currentColor}
+.pad{padding-inline:max(3vw,16px)}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.go{background:#111;color:#fff;border-color:#111}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+#brief{background:var(--sun);color:#111;padding-block:24px 22px;display:grid;gap:14px}
+#brief textarea{width:100%;min-height:78px;padding:12px;border:1px solid #111;background:#fff;color:#111;resize:vertical;font-size:18px;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.row select{height:44px;padding:0 10px;border:1px solid currentColor;background:transparent;max-width:100%}
+.row select option{color:#111;background:#fff}
+.idea{min-height:44px;font-weight:400;border-style:dashed}
+#note{min-height:1.5em}
+#three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule)}
+#three:empty{display:none}
+#three article{padding:22px max(1.6vw,16px) 24px;border-left:1px solid var(--rule);display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto}
+#three article:first-child{border-left:0}
+#three p{font-size:15px}#three .dim{color:var(--dim)}
+#three button{justify-self:start;align-self:end}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+#stage{padding-block:20px 48px;display:grid;gap:26px}
+#stage .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+#words{height:44px;border:0;border-bottom:1px solid var(--rule);background:none;width:100%;font-size:16px}
+#big{min-height:120px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
+.wts{display:grid;gap:10px}
+#panel{background:#111;color:#f4f4f1;padding:18px 20px 40px;position:sticky;top:0;max-height:100vh;overflow:auto}
+#panel label{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:0 8px;margin-top:8px}
+#panel output{color:#b9b8b2;font-variant-numeric:tabular-nums}
+#panel input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sun)}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:#b9b8b2;margin-top:-4px}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.forms label{grid-template-columns:1fr!important}
+.forms select{height:44px;width:100%;background:#111;border:1px solid #6b6b66;padding:0 8px;font-size:15px}
+#apart{font-size:14px;line-height:1.4;color:#c9c8c2;margin:6px 0 4px;min-height:2.8em}
+#talk{display:grid;gap:10px;margin-top:8px}
+#talk textarea{width:100%;min-height:66px;padding:10px;background:#fff;color:#111;border:0;resize:vertical}
+#panel .go,#make .go{background:var(--sun);color:#111;border-color:var(--sun)}
+#log{font-size:15px;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#log li{border-top:1px solid #444;padding-top:8px}
+#make{background:#111;color:#f4f4f1;padding-block:30px 44px;display:grid;gap:16px}
+#make .try{font-size:clamp(34px,7vw,92px);line-height:1.1;border:0;background:none;width:100%;padding:0}
+progress{width:100%;height:8px;accent-color:var(--sun)}
+details{font-size:15px}pre{overflow:auto;background:#222;padding:14px;font-size:13px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:900px){#three{grid-template-columns:1fr}#three article{border-left:0;border-top:1px solid var(--rule)}#work{grid-template-columns:1fr}#panel{position:static;max-height:none}.cols{grid-template-columns:1fr}}
+</style></head><body>
+<header id="brief" class="pad">
+<h1>What is the font for?</h1>
+<label class="sr" for="ask">Your brief</label>
+<textarea id="ask" placeholder="Who will read it, where, and what should they feel?">Signs, tickets and an app for a night bus network. It should feel calm, wide awake and a little warm, and read at a glance in the rain.</textarea>
+<div class="row"><button type="button" class="go" id="draw3">Draw three directions</button><label class="row">or start from <select id="from"></select></label><button type="button" class="idea" id="dice">Surprise me</button></div>
+<p id="note" role="status">Starting the engine. This takes a few seconds the first time.</p>
+</header>
+<section id="three" aria-label="Three directions"></section>
+<main id="work">
+<div id="stage" class="pad">
+<div class="top"><label class="sr" for="words">Words to show</label><input id="words" type="text" value="Last bus 01:35"><span class="row"><button type="button" id="undo" disabled>Undo</button></span></div>
+<div id="big"></div>
+<div id="abc"></div>
+<div class="cols"><div id="read"></div><div id="small"></div></div>
+<div id="wts" class="wts"></div>
+</div>
+<aside id="panel" aria-label="Controls">
+<h2 id="name">Loading</h2>
+<p id="apart" role="status"></p>
+<label for="wght">Weight shown <output id="wght-o">400</output><input type="range" id="wght" min="300" max="900" step="1" value="400"></label>
+<h3>Tell Claude what to change</h3>
+<form id="talk"><textarea id="say" aria-label="What to change" placeholder="Warmer, a little narrower, and a friendlier g"></textarea>
+<div class="row"><button type="submit" class="go" id="send">Change it</button><button type="button" id="look">Let Claude look</button></div></form>
+<ul id="log" aria-live="polite"></ul>
+<div id="dials"></div>
+</aside>
+</main>
+<section id="make" class="pad">
+<h2>Make the font</h2>
+<p id="madeof">The engine draws every accent, figure and sign, then spaces, kerns and checks one variable font. It runs in this page and takes about a minute.</p>
+<div class="row"><button type="button" class="go" id="build">Make the font</button><span id="files" class="row"></span></div>
+<progress id="bar" hidden></progress>
+<p id="made" role="status"></p>
+<label class="sr" for="try">Type with the finished font</label><input class="try" id="try" value="Type here" hidden>
+<details><summary>The design file</summary><pre id="toml"></pre><button type="button" id="copy">Copy</button></details>
+</section>
+<script type="module" src="app.js"></script>
+</body></html>

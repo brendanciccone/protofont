@@ -1,0 +1,31 @@
+# Font files are never committed: the engine makes them.
+*.otf
+*.ttf
+*.ttc
+*.woff
+*.woff2
+*.dfont
+
+# Builds and scratch work.
+local/
+build/
+proofs/
+*.png
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Local environment and secrets
+.env*
+
+# Claude Code local settings (the rest of .claude/ is committed)
+.claude/*.local.json
+
+# Conflict copies
+* [0-9].*

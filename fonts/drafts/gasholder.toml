@@ -1,0 +1,46 @@
+# A draft, not a finished font: three blind reviewers gave it 7.2 of 10 on 22 Dec 2026, less than the finished fonts here had in the same round.
+# Mended after that review, and waiting for the owner's own: round capitals nearer the straight ones, a two-storey a, a hooked t, and wider narrow letters.
+# A geometric for signs and headlines: near circles, a splayed M and long ascenders.
+name = "Gasholder"
+
+[form]
+M = "splayed"
+Q = "cross"                        # a tail of its own: the same one in every font made them look related (panel, 22 Dec 2026)
+dot = "round"
+
+[number]
+# skeleton: o and O near enough circles, the straight capitals narrower
+X = 508                            # at 462 text looked small and pale for its size (panel, 22 Dec 2026)
+C = 712
+A = 764
+T = -224
+o = [536, 570]
+n = [452, 500]
+O = [740, 766]                     # from 746 and 774, and caps from 0.82: the Bold's C, G and Q were pale beside its R, K and B (two of three reviewers, 22 Dec 2026)
+caps = 0.83
+fig = [552, 590]                   # rounder than the o's own share: beside a circle of an O they were narrow ovals (panel, 22 Dec 2026)
+# curves and endings: ellipses, wide open, cut towards square
+k = 0.5523
+ap = 0.45                          # at 0.55 the C left a hole beside the narrow S and B (panel, 22 Dec 2026)
+cut = 12                           # at 20 the short hooks of f and j ended on a slant beside level ones (two of three, 22 Dec 2026)
+spine = 13
+# colour: nearly even strokes
+V = [77, 136]                      # at 68 a paragraph at 16 px was pale beside its Bold (panel, 22 Dec 2026)
+H = [71, 104]
+J = [44, 52]                       # the bowls of the Bold's a, d and q clotted where they meet the stem (panel, 22 Dec 2026)
+fit = 0.98
+
+[width]
+r = 1.04                           # narrow letters beside circles made the text spotty (panel, two of three, 22 Dec 2026)
+t = 1.08
+f = 1.06
+c = 0.97                           # the open sides of C, G and c were holes beside the straight letters (22 Dec 2026)
+C = 0.95
+G = 0.97
+ampersand = 1.05
+
+[specimen]
+idea = "A geometric sans serif drawn from near circles."
+words = ["Good morning, all", "Bandstand", "Coffee & records", "Open from 7:30", "Modern homes"]
+accent = "#a8324a"
+text = "Every Sunday from May to September a brass band plays in the round pavilion, eleven players on a floor made for eight. The tuba stands outside. They start at 2:30 with something everyone knows and finish at four with something nobody does, and the ice-cream van keeps its engine off until the last note. “Once more?” the conductor asks, although it is not a question. Children run round the outside the whole time, always in the same direction."

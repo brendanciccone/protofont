@@ -1,0 +1,45 @@
+# On every pull request and on main: makes every design with its italic and runs the tests.
+# Actions are pinned to full commit SHAs; the comment after each is the release it names.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  forge:
+    name: Forge designs and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # Pillow loads fribidi from the system to set the proofs with the font's own kerning.
+      - name: Set up
+        run: |
+          sudo apt-get install -y --no-install-recommends libfribidi0
+          uv venv .venv --python 3.12
+          uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uharfbuzz numpy
+
+      # Exit code 0 means every check passes at every weight. One design for each core at a time: xargs fails if any of them does.
+      - name: Make every design
+        run: printf '%s\n' fonts/*.toml | xargs -P "$(nproc)" -n 1 .venv/bin/python -m forge make
+
+      - name: Make every italic
+        run: printf '%s\n' fonts/*.toml | xargs -P "$(nproc)" -n 1 .venv/bin/python -m forge italic
+
+      # The modules do not depend on each other either.
+      - name: Tests
+        run: printf '%s\n' tests/test_*.py | xargs -P "$(nproc)" -n 1 .venv/bin/python -m unittest

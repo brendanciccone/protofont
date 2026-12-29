@@ -1,0 +1,29 @@
+# A draft, not a finished font: the blind panel of 22 Dec 2026 gave it 7.0 of 10, less than the finished fonts here had in the same round.
+# What to mend: orderly, but without an idea of its own.
+# An open grotesque for signs and timetables: wide apertures, a tail on the l, round dots, nothing that can be misread.
+name = "Fairlead"
+
+[form]
+l = "tail"
+y = "curved"
+dot = "round"
+
+[number]
+# skeleton: moderate, with long ascenders and narrow capitals
+X = 520
+C = 696
+A = 764
+T = -208
+o = [478, 518]
+O = [676, 716]
+caps = 0.89
+# curves: near an ellipse, ends wide open and cut a little off level
+k = 0.56
+ap = 0.85
+cut = 10
+spine = 12                         # a calm s: steeper, its middle is a slide (22 Dec 2026)
+# colour
+V = [75, 133]
+H = [65, 105]
+fit = 1.0
+n = [416, 462]

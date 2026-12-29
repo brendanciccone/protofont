@@ -1,0 +1,17 @@
+[project]
+name = "protofont"
+version = "0.1.0"
+description = "An AI font engine: an agent or a person writes a short design file, the engine draws, checks and builds the variable font."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "fonttools>=4.50",
+  "skia-pathops>=0.8",
+  "pillow>=10",
+  "brotli>=1.1",
+  "uharfbuzz>=0.39",
+  "numpy>=1.26",
+]
+
+[tool.setuptools]
+packages = ["forge"]

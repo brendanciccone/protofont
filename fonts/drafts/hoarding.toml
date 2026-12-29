@@ -1,0 +1,47 @@
+# A draft, not a finished font: three blind reviewers gave it 7.5 of 10 on 22 Dec 2026, less than the finished fonts here had in the same round.
+# Mended after that review, and waiting for the owner's own: M, W and w open where their strokes meet, a Q with its tail through the bowl, a y that bends like the g and the j, rounder and a little wider letters.
+# A condensed grotesque for posters and headlines: straight sides, square cuts, and capitals as narrow as the lowercase.
+name = "Hoarding"
+
+[form]
+Q = "cross"                        # short, through the bowl: under it the tail was a small foot stuck on (all three reviewers, 22 Dec 2026)
+y = "curved"                       # a straight tail stood stiff beside the bent g and j (two of three, 22 Dec 2026)
+
+[number]
+# skeleton: narrow, with a lowercase nearly as tall as the capitals, so that a headline stands as one block
+X = [556, 562]
+C = 714
+A = 720
+T = -184                           # under a large x-height a shorter tail crowds the g's bowl (panel, 22 Dec 2026)
+o = [374, 416]                     # from 356 and 402, with less flat below: even stems made stripes at 16 px (reviewers, 22 Dec 2026)
+n = [346, 392]
+O = [450, 500]                     # the round capitals keep up with the S, K and M in the Bold (panel, 22 Dec 2026)
+caps = 1.0
+# curves and endings: sides that run straight only a little way, cut level, and just open enough to stay open at 16 px
+k = 0.60
+flat = 0.16
+ap = 0.08
+spine = 6
+# colour: level strokes lighter than upright ones, or a narrow a and e fill in
+V = [84, 132]                      # at 136 the whites of the Bold's a, e and s were slots (panel, 22 Dec 2026)
+H = [72, 90]                       # at 94 the whites of the Bold's a, e and s were still slits (22 Dec 2026)
+D = [82, 127]                      # diagonals under the stems: M, W and w were the dark spots of the Bold (all three reviewers, 22 Dec 2026)
+fit = [1.02, 1.04]                 # at 0.95 the stems of the Regular made a picket fence at 16 px (panel, 22 Dec 2026)
+
+[black]
+O = 528                            # left alone the round capitals grow by a quarter, and the Black is no longer condensed (panel, 22 Dec 2026)
+
+[width]
+a = [1.0, 1.05]                    # the Bold's whites in a, e and s were the smallest in its text (panel, 22 Dec 2026)
+e = [1.0, 1.03]
+s = [1.0, 1.07]
+ampersand = 1.12                   # room for its upper bowl, a slit in the Bold (panel, 22 Dec 2026)
+W = [1.09, 1.11]
+w = [1.07, 1.08]
+M = [1.10, 1.15]                   # the darkest capital of the Bold (panel, 22 Dec 2026)
+
+[specimen]
+idea = "A condensed sans serif for posters and front pages."
+words = ["Tonight only, doors at 7", "Grand opening", "Last three weeks", "Fifty acts, one stage", "Everything must go"]
+accent = "#d9480f"
+text = "The bill went up on Monday, nine sheets of it, pasted over the circus and the election. By Wednesday there was a queue. Nobody knew much about the show except that it ran for 26 nights, cost £14 and had a horse in it. “A real horse,” said the man at the window, who had not seen it either. On the last night they sold standing room, then the steps, then the doorway, and the horse took four bows."

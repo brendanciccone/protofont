@@ -1,0 +1,32 @@
+# A squared grotesque for instruments and systems: rounds drawn as soft rectangles, one logic from the o to the 8.
+name = "Detent"
+
+[form]
+Q = "level"                        # squared off along the line: a leaning tail across the bowl did not belong (all six reviewers, 22 Dec 2026)
+y = "curved"                       # with the hook of its g and j: straight, the tail did not belong (panel, 22 Dec 2026)
+
+[number]
+# skeleton: rounds hardly wider than the straight letters, one width for all capitals
+X = 548
+C = 700
+A = 728
+T = -200
+o = [480, 522]
+O = [618, 662]
+# curves: full corners and a straight run in the side
+k = 0.74
+flat = 0.30
+ap = 0.1
+spine = 6
+# colour: nearly even strokes
+V = [88, 148]
+H = [80, 117]                      # the Bold's are thinner than before: at 120 the whites of its a, s, & and G were tight (0.215 of the x-height now: panel, 22 Dec 2026)
+fit = 0.94
+n = [426, 476]
+caps = 1.0
+
+[specimen]
+idea = "A squared sans serif for screens, panels and systems."
+words = ["Signal 402 ok", "Pump running", "Relay room", "Next check 18:30", "All clear"]
+accent = "#0b5fd0"
+text = "The control room has 212 lamps, and on a good night none of them is lit. Two people sit there from ten to six, with a kettle, a crossword and a red telephone that has dust on it. At 02:40 a lamp comes on in row F. One of them reads out the number, the other finds the page, and a valve turns somewhere under the river. “Clear,” they write, with the time, and go back to seven down."

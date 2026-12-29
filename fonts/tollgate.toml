@@ -1,0 +1,38 @@
+# A narrow gothic for news and signs: tall in the lowercase, with a two-storey g and real contrast.
+name = "Tollgate"
+
+[form]
+g = "double"
+t = "cut"
+y = "curved"
+
+[number]
+# skeleton: narrow letters with a large x-height
+X = 524
+C = 704
+A = 744
+T = -206
+o = [456, 500]
+n = [408, 454]
+O = [600, 644]
+caps = 0.95
+# endings: cut on a slope, half closed
+ap = 0.25
+cut = 20
+spine = 13                         # a calm s: steeper, its middle is a slide (22 Dec 2026)
+k = 0.59
+# colour: contrast, and counters that lean
+V = [90, 152]
+H = [66, 102]
+stress = 10
+fit = [0.94, 1.02]                 # the Bold a little looser than before: its text ran darker than the Regular's (panel, 22 Dec 2026)
+
+[italic]
+g = "double"                       # the two-storey g is this family's idea: with one storey the italic lost it (panel, 22 Dec 2026)
+long_f = false                     # an f that runs on below the line crowded the y beside it (panel, 22 Dec 2026)
+
+[specimen]
+idea = "A narrow gothic for headlines and newspaper columns."
+words = ["Evening paper", "Late edition", "Bridge toll stays at 25p", "Rain, then bright spells", "Page 14"]
+accent = "#1f5c3c"
+text = "The bridge stuck open again on Tuesday, for the ninth time this year, with a coal barge under it and the mayor on the wrong side. Traffic went round by the old mill, which added 14 miles. The toll will stay at 25p, the company says, as people are paying for the view. “I have had a very good look at it,” said the mayor at 6:15, when the deck came down at last, to some applause and one horn."

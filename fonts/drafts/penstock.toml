@@ -1,0 +1,44 @@
+# A draft, not a finished font: three blind reviewers gave it 7.5 of 10 on 22 Dec 2026, less than the finished fonts here had in the same round.
+# Mended after that review, and waiting for the owner's own: a t cut square like the rest, more white in the Bold's a and s, n and u drawn in to the o.
+# An engineer's grotesque: every round is two straight sides and two half circles, every end is cut.
+name = "Penstock"
+
+[form]
+l = "tail"                         # an l that is never taken for a 1 or an I
+R = "upright"                      # legs and a G as a machine would cut them: with the usual ones it read as a wider Hoarding (panel, all three, 22 Dec 2026)
+G = "hook"
+Q = "cross"                        # a short one across the bowl: an upright peg looked bolted on (panel, all three, 22 Dec 2026)
+
+[number]
+# skeleton: narrow, one width for all capitals
+X = 534
+C = 708
+A = 718
+T = -194                           # at -180 the g and the y looked clipped (panel, 22 Dec 2026)
+o = [414, 458]
+n = [376, 424]                     # from 382 and 428: n, m, u and h stood open beside the o, and made a picket fence at 16 px (reviewers, 22 Dec 2026)
+O = [514, 558]
+caps = 1.0
+# curves and endings: straight sides between round ends, cut level
+k = 0.56                           # half circles: at 0.60 its shoulders were Hoarding's (panel, 22 Dec 2026)
+flat = 0.36
+ap = 0.2                           # at 0.4 the c and G ended on a slope and the a, e and s level (panel, 22 Dec 2026)
+spine = 6
+# colour: nearly even strokes
+V = [80, 134]
+H = [76, 95]                       # at 102 the whites of the Bold's a and s were still slits (reviewers, 22 Dec 2026)
+fit = 1.0
+
+[width]
+a = [1.0, 1.06]                    # the Bold's whites in a, e and s were the smallest in its text (panel, 22 Dec 2026)
+e = [1.0, 1.02]
+s = [1.0, 1.06]
+ampersand = 1.12                   # room for its upper bowl, a slit in the Bold (panel, 22 Dec 2026)
+M = 1.06                           # its inner joins filled up in the Bold, and the W's (panel, 22 Dec 2026)
+W = 1.06
+
+[specimen]
+idea = "A narrow, straight-sided sans serif for signs, labels and machines."
+words = ["Pump house No. 3", "Open valve", "Keep gate 2 closed", "Max. 40 bar", "Turbine hall"]
+accent = "#0f5c4a"
+text = "Water takes nineteen minutes to fall from the upper lake to the turbine hall, through a steel pipe 2.4 metres wide and painted green every eighth summer. Gate 2 is closed first, then gate 1, never the other way round. A board by the door gives the reason in one line, with a date: 3 November 1961. The night engineer reads the gauges at ten, two and six. “It is mostly listening,” she says, and puts a hand on the pipe."

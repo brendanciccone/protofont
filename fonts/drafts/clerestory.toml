@@ -1,0 +1,47 @@
+# A draft, not a finished font: three blind reviewers gave it 7.6 of 10 on 22 Dec 2026, less than the finished fonts here had in the same round.
+# Mended after that review, and waiting for the owner's own: strokes that belong together in the Bold, a calm Q, and a joined ft and ff that widen like the letters around them.
+# A flared sans for magazines: strong uprights, thin level strokes, diagonals that follow the pen, and ends that widen.
+name = "Clerestory"
+
+[form]
+Q = "below"                        # one plain tail that widens like the other ends: the wave looked written, not drawn (all three reviewers, 22 Dec 2026)
+dot = "round"                      # a square stop under thin level strokes is a flat slab (panel, 22 Dec 2026)
+
+[number]
+# skeleton: round and a little tall, wide round capitals beside narrow straight ones
+X = 534                            # at 538 it stood a hair too near Fairlead (0.129 of near.py's distance, now 0.131; 22 Dec 2026)
+C = 700
+A = 752
+T = -212
+o = [508, 552]
+n = [432, 488]
+O = [722, 760]
+caps = 0.79                        # from 0.82: narrower straight capitals, and further from Fairlead (22 Dec 2026)
+# curves and endings
+k = 0.575
+ap = 0.25
+spine = 11
+# colour: the idea of this family. Level strokes half the upright ones
+V = [90, 140]                      # at 148 the Bold's stems were wedges beside its thin arms and rounds; at 82 the Regular hid the contrast that the Bold showed (reviewers, 22 Dec 2026)
+H = [48, 68]                       # at 60 the arms of the Bold's E, F, L and T were too thin for their stems (two of three, 22 Dec 2026)
+stress = 14                        # without it K, M, k and x stayed as heavy as their stems beside thinned rounds (panel, 22 Dec 2026)
+flare = 10                         # the thin arms of r, t and f hung weakly on heavy stems until every end widened; at 12 the Bold's stems were wedges (panel, 22 Dec 2026)
+fit = [0.98, 1.0]
+
+[width]
+ampersand = 1.08
+N = [1.02, 1.05]                   # the darkest capitals of the Bold: a sixth to a third over the median (measured 22 Dec 2026)
+M = [1.02, 1.05]
+K = [1.0, 1.03]
+C = 0.96                           # beside narrow straight capitals its open side was a hole (22 Dec 2026)
+G = 0.97
+
+[italic]
+k = 0.61                           # the slant thins a round at its lower left: a curve fuller outside than inside gives the weight back (22 Dec 2026)
+ki = 0.56
+
+[specimen]
+idea = "A flared sans serif for magazines, menus and books of pictures."
+words = ["The Autumn Issue", "Winter light", "Six rooms facing north", "Letters home", "Quince & pear"]
+accent = "#7c4700"
+text = "The painter rented the top floor for its windows, which faced north and leaked. Light came in high and grey and stayed the same from ten until three, and that was all she asked of a room. She worked on one picture for 14 months. Visitors were shown the stove, the view of the gasworks and a chair, in that order. “You may look at anything that is finished,” she told them, and then there was very little to look at."
