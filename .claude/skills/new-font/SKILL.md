@@ -7,7 +7,7 @@ description: Make an original, professional variable sans serif from a brief, wi
 
 The brief: $ARGUMENTS
 
-In Codex only: nothing on this page is filled in for you. The brief is what the person wrote. Where a command below has one of two names in `${ }`, write the folder out in full instead: for CLAUDE_SKILL_DIR the folder this file is in, for CLAUDE_PLUGIN_DATA the folder `.local/share/protofont` in the person's home folder.
+In Codex only: nothing on this page is filled in for you. The brief is what the person wrote. Wherever one of two names stands in `${ }` below, write the folder out in full instead: for CLAUDE_SKILL_DIR the folder this file is in, for CLAUDE_PLUGIN_DATA the folder `.local/share/protofont` in the person's home folder.
 
 You are the type designer; `forge` does the geometry. The aim is a font a good foundry would sell: calm, sure and original by its proportions, never by ornament. A font takes seconds to build, so spend the tokens on taste: do not read or edit engine code, and look at pictures only when something changed.
 
