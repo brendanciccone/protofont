@@ -26,6 +26,7 @@ A brief becomes an original variable sans serif. `forge/` is the engine: a desig
 
 - `forge/`: the engine. `dna.py` (what a design may set), `core.py` (strokes), `letters.py`, `forms.py`, `signs.py`, `latin.py`, `sets.py` (the drawing), `space.py`, `features.py`, `font.py`, `italic.py`, `check.py`, `near.py` (originality), `proof.py`, `board.py`, `specimen.py`, `live.py` and `studio.py` (the studio page).
 - `fonts/`: the designs. `studio/`: the page's own files. `docs/forge.md`: the method.
+- `.claude/skills/new-font/`: the one skill, for a clone (`/new-font`) and for the plugin (`/protofont:new-font`). `.claude-plugin/`: the plugin and its marketplace.
 - `build/` and `local/` are ignored: builds, and scratch work.
 
 ## Conventions
@@ -38,6 +39,8 @@ A brief becomes an original variable sans serif. `forge/` is the engine: a desig
 - In `forge`, all masters run the same code and must come out point for point alike. Branch only on `m.form` or on numbers that are the same in every master, never on a measured size.
 - The studio runs `forge/` as it is in the browser, without Pillow. Keep `import PIL`, `pathops` and `uharfbuzz` out of the modules it loads, or inside the function that needs them.
 - The variable font interpolates linearly between the masters. A rule with a `min` or a `max` in it is not linear, and can pass at the masters and fail between them.
+- As a plugin the engine runs from the person's own folder: find Protofont's files from `__file__`, and write only under the working folder.
+- People who installed the plugin get a change only when `version` in `.claude-plugin/plugin.json` goes up. Keep it the same as in `pyproject.toml`.
 - The git hooks that refuse font files live in `.git/hooks` on the owner's machine and are not in the repository.
 - CI (`.github/workflows/ci.yml`) makes every design with its italic and runs the tests on every pull request and on `main`. It installs the newest dependencies, so a release that moves an outline shows there first.
 

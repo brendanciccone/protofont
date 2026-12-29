@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import tempfile
 import tomllib
 import unittest
 
@@ -102,6 +103,22 @@ class Live(unittest.TestCase):
             self.assertEqual(near.main([]), 0)
         for name in "Causeway", "Detent", "Pitlane", "Ragaz", "Ropewalk", "Tollgate":
             self.assertRegex(out.getvalue(), rf"{name}: +o \d\.\d\d of X, O ")
+
+    def test_near_from_another_folder(self):
+        """A plugin runs in the person's own folder: the shipped designs are found there, theirs too, and each once."""
+        shipped = {"Causeway", "Detent", "Pitlane", "Ragaz", "Ropewalk", "Tollgate"}
+        with tempfile.TemporaryDirectory() as t, contextlib.chdir(t):
+            self.assertEqual(set(near.designs()), shipped)
+            os.mkdir("fonts")
+            for file, name in ("mine", "Mine"), ("other", "Other"), ("ragaz", "Ragaz"):
+                with open(f"fonts/{file}.toml", "w") as f:
+                    f.write(f'name = "{name}"\n')
+            found = near.designs("fonts/mine.toml")
+            self.assertEqual({os.path.realpath(p) for p in found.values()},
+                             {os.path.realpath(f"fonts/{n}.toml") for n in ("other", "ragaz")} | {os.path.join(os.path.realpath(ROOT), "fonts", n.lower() + ".toml") for n in shipped})
+            self.assertEqual(len(found), 8)                       # a design with a shipped one's name hides neither
+        with contextlib.chdir(ROOT):
+            self.assertEqual(set(near.designs()), shipped)
 
     def test_a_start_brings_no_words(self):
         """A font started from a finished one does not take over the words that one is presented with."""
