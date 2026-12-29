@@ -1,9 +1,9 @@
 """How near a font's letters are to other fonts': python -m forge.near fonts/x.toml. With no file it lists the proportions
-of the fonts in fonts/, to choose others before a design is written.
+of the fonts in fonts/, yours and the ones that come with the engine, to choose others before a design is written.
 
 Each letter is drawn at one x-height (capitals at one cap height), centred, and laid over the other font's. A letter's
 distance is the ink that does not agree as a share of all the ink of both: 0 the same shape, 1 nothing in common.
-It compares the Regular with every design in the same folder and in fonts/, drawn straight from their files, and with
+It compares the Regular with every design in the same folder and in those two, drawn straight from their files, and with
 every font installed on this computer that has the letters. Only distances are printed; nothing of another font is kept.
 """
 import glob
@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 LETTERS = "abcdefghijklmnopqrstuvwxyzACEGJKMQRSWY1234679&"
+SHIPPED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")   # the designs that come with the engine
 BOX, BASE = 260, 185                                               # pixels a side, and down to the baseline
 # The least a new font keeps from every other (22 Dec 2026).
 CLOSE = 0.13
@@ -99,17 +100,32 @@ def distance(a, b):
     return sum(d.values()) / len(d), sorted(d, key=d.get)[:8]
 
 
-def others(own):
-    """{name: what draws it}: every other design beside this one and in fonts/, and every family installed on this computer."""
+def designs(own=None):
+    """{name: its file}: every design in fonts/ here, among the engine's own and beside this one, each file once and without this one."""
     from forge import dna
-    out, seen, mine = {}, {os.path.realpath(own)}, dna.load(own)["name"]
-    for p in sorted(glob.glob(os.path.join(os.path.dirname(own) or ".", "*.toml")) + glob.glob("fonts/*.toml")):
-        if os.path.realpath(p) not in seen:
+    out, seen = {}, {os.path.realpath(own)} if own else set()
+    for folder in ("fonts", SHIPPED, *([os.path.dirname(own) or "."] if own else [])):
+        for p in sorted(glob.glob(os.path.join(glob.escape(folder), "*.toml"))):
+            if os.path.realpath(p) in seen:
+                continue
             seen.add(os.path.realpath(p))
             try:
-                out[dna.load(p)["name"]] = lambda p=p: drawn(p)
-            except (KeyError, ValueError):                         # not a design file
-                pass
+                d = dna.load(p)
+                if "name" not in d:                                # not a design file
+                    continue
+                dna.masters(d)
+            except (AttributeError, KeyError, OSError, TypeError, ValueError) as e:
+                print(f"  not compared: {p}: {e}")
+                continue
+            name = d["name"]
+            out[name if name not in out else f"{name} ({'shipped' if folder == SHIPPED else p})"] = p
+    return out
+
+
+def others(own, known=None):
+    """{name: what draws it}: every other design (known, from designs), and every family installed on this computer."""
+    from forge import dna
+    out, mine = {name: lambda p=p: drawn(p) for name, p in (designs(own) if known is None else known).items()}, dna.load(own)["name"]
     try:
         rows = subprocess.run(["fc-list", ":lang=en", "file", "family", "style"], capture_output=True, text=True).stdout.splitlines()
     except OSError:                                                # no fontconfig here
@@ -122,10 +138,10 @@ def others(own):
     return out
 
 
-def near(own):
+def near(own, known=None):
     """[(distance, name, letters most alike)], nearest first, for a design file."""
     mine, rows = drawn(own), []
-    for name, draw in others(own).items():
+    for name, draw in others(own, known).items():
         try:
             d, same = distance(mine, draw())
         except (OSError, ValueError, ZeroDivisionError):            # a font of signs, without these letters
@@ -136,12 +152,12 @@ def near(own):
 
 def main(args):
     from forge import dna
-    here = {d["name"]: proportions(d) for d in map(dna.load, sorted(glob.glob("fonts/*.toml")))}
     if not args:
-        for name, row in here.items():
-            print(f"  {name + ':':11} {row}")
+        for name, p in designs().items():
+            print(f"  {name + ':':11} {proportions(dna.load(p))}")
         return 0
-    rows = near(args[0])
+    known = designs(args[0])
+    rows = near(args[0], known)
     for d, name, same in rows[:5]:
         print(f"  {d:.3f} {name:18} most alike: {' '.join(same)}")
     if not rows or rows[0][0] >= CLOSE:
@@ -149,8 +165,9 @@ def main(args):
         return 0
     print(f"  TOO NEAR {rows[0][1]}: at least {CLOSE} is wanted. Change its proportions (o, n, O, caps, X), not one letter")
     d = dna.load(args[0])
-    for name, row in {d["name"]: proportions(d), **{n: r for n, r in here.items() if n == rows[0][1]}}.items():
-        print(f"  {name + ':':11} {row}")
+    print(f"  {d['name'] + ':':11} {proportions(d)}")
+    if rows[0][1] in known:
+        print(f"  {rows[0][1] + ':':11} {proportions(dna.load(known[rows[0][1]]))}")
     return 1
 
 

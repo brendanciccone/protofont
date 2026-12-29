@@ -1,0 +1,14 @@
+{
+  "name": "protofont",
+  "owner": {
+    "name": "Brendan Ciccone"
+  },
+  "description": "Protofont, an AI font engine that turns a brief into an original variable sans serif and its italic.",
+  "plugins": [
+    {
+      "name": "protofont",
+      "source": "./",
+      "description": "Describe a sans serif and get an original variable font, Light to Black, with its italic and a page that shows it off."
+    }
+  ]
+}

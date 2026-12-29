@@ -9,8 +9,10 @@ The brief: $ARGUMENTS
 
 You are the type designer; `forge` does the geometry. The aim is a font a good foundry would sell: calm, sure and original by its proportions, never by ornament. A font takes seconds to build, so spend the tokens on taste: do not read or edit engine code, and look at pictures only when something changed.
 
-1. **Set up once.** If `.venv` is missing: `uv venv .venv --python 3.12`, then `uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uharfbuzz numpy`.
-2. **Read `docs/forge.md`.** It is the whole method. Follow it.
+1. **Set up once.** Protofont's own folder is `${CLAUDE_SKILL_DIR}/../../..`. If the Python environment below is missing, say what you will install and where before you do it. It needs [uv](https://docs.astral.sh/uv/).
+   - **In a clone** (that folder is the working folder): `uv venv .venv --python 3.12`, then `uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uharfbuzz numpy`.
+   - **As a plugin** (it is any other folder), one environment serves every project and stays through updates: `uv venv "${CLAUDE_PLUGIN_DATA}/.venv" --python 3.12`, then `uv pip install --python "${CLAUDE_PLUGIN_DATA}/.venv/bin/python" fonttools skia-pathops pillow brotli uharfbuzz numpy`. Stay in the person's folder, where `fonts/` and `build/` belong, and write nothing in Protofont's. Wherever the guide says `.venv/bin/python`, run `PYTHONPATH="${CLAUDE_SKILL_DIR}/../../.." "${CLAUDE_PLUGIN_DATA}/.venv/bin/python" -PB`.
+2. **Read `docs/forge.md`** in Protofont's folder. It is the whole method. Follow it. The starting points it names are in `fonts/` there too.
 3. **No brief yet?** Ask one question: what is it for, and what should people feel when they read it?
 4. **Show three directions**, as the guide says, on one board, with a sentence each and the one you would choose. Let the person pick or combine. Skip this only if they asked for one font straight away or said to decide for them.
 5. **Finish the chosen one:** make, originality, the two pictures, two to four rounds.
