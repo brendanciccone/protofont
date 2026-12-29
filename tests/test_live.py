@@ -122,9 +122,11 @@ class Live(unittest.TestCase):
             for file, text in ("notes", "weight = 3"), ("slip", 'name = "Slip"\n[form]\na = "fancy"'):
                 with open(f"fonts/{file}.toml", "w") as f:
                     f.write(text)
+            os.mkdir("fonts/folder.toml")
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(near.designs("fonts/mine.toml"), found)
             self.assertIn("not compared: fonts/slip.toml", out.getvalue())
+            self.assertIn("not compared: fonts/folder.toml", out.getvalue())
             self.assertNotIn("notes", out.getvalue())
             shutil.copy(os.path.join(ROOT, "fonts", "detent.toml"), "fonts/mine.toml")
             with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(near.subprocess, "run", side_effect=OSError):

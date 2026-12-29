@@ -111,13 +111,13 @@ def designs(own=None):
             seen.add(os.path.realpath(p))
             try:
                 d = dna.load(p)
-                name = d["name"]
+                if "name" not in d:                                # not a design file
+                    continue
                 dna.masters(d)
-            except KeyError:                                       # no name: not a design file
-                continue
-            except (AttributeError, TypeError, ValueError) as e:
+            except (AttributeError, KeyError, OSError, TypeError, ValueError) as e:
                 print(f"  not compared: {p}: {e}")
                 continue
+            name = d["name"]
             out[name if name not in out else f"{name} ({'shipped' if folder == SHIPPED else p})"] = p
     return out
 
