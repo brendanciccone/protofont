@@ -4,7 +4,8 @@ of the fonts in fonts/, yours and the ones that come with the engine, to choose 
 Each letter is drawn at one x-height (capitals at one cap height), centred, and laid over the other font's. A letter's
 distance is the ink that does not agree as a share of all the ink of both: 0 the same shape, 1 nothing in common.
 It compares the Regular with every design in the same folder and in those two, drawn straight from their files, and with
-every font installed on this computer that has the letters. Only distances are printed; nothing of another font is kept.
+every installed font that has the letters, where the computer has fc-list to name them. When it passes it says how many
+of each it compared. Only distances are printed; nothing of another font is kept.
 """
 import glob
 import os
@@ -123,7 +124,7 @@ def designs(own=None):
 
 
 def others(own, known=None):
-    """{name: what draws it}: every other design (known, from designs), and every family installed on this computer."""
+    """{name: what draws it}: every other design (known, from designs), and every installed family, where there is fc-list."""
     from forge import dna
     out, mine = {name: lambda p=p: drawn(p) for name, p in (designs(own) if known is None else known).items()}, dna.load(own)["name"]
     try:
@@ -161,7 +162,9 @@ def main(args):
     for d, name, same in rows[:5]:
         print(f"  {d:.3f} {name:18} most alike: {' '.join(same)}")
     if not rows or rows[0][0] >= CLOSE:
-        print("  original")
+        ours = sum(name in known for _, name, _ in rows)
+        count = lambda n, what: f"{n} {what}{'' if n == 1 else 's'}"
+        print(f"  original: compared with {count(ours, 'Protofont design')} and {count(len(rows) - ours, 'installed font')}")
         return 0
     print(f"  TOO NEAR {rows[0][1]}: at least {CLOSE} is wanted. Change its proportions (o, n, O, caps, X), not one letter")
     d = dna.load(args[0])
