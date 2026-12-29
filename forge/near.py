@@ -111,17 +111,21 @@ def designs(own=None):
             seen.add(os.path.realpath(p))
             try:
                 d = dna.load(p)
+                name = d["name"]
                 dna.masters(d)
-            except (KeyError, ValueError):                         # not a design file
+            except KeyError:                                       # no name: not a design file
                 continue
-            out[d["name"] if d["name"] not in out else f"{d['name']} ({p})"] = p
+            except (AttributeError, TypeError, ValueError) as e:
+                print(f"  not compared: {p}: {e}")
+                continue
+            out[name if name not in out else f"{name} ({'shipped' if folder == SHIPPED else p})"] = p
     return out
 
 
-def others(own):
-    """{name: what draws it}: every other design, and every family installed on this computer."""
+def others(own, known=None):
+    """{name: what draws it}: every other design (known, from designs), and every family installed on this computer."""
     from forge import dna
-    out, mine = {name: lambda p=p: drawn(p) for name, p in designs(own).items()}, dna.load(own)["name"]
+    out, mine = {name: lambda p=p: drawn(p) for name, p in (designs(own) if known is None else known).items()}, dna.load(own)["name"]
     try:
         rows = subprocess.run(["fc-list", ":lang=en", "file", "family", "style"], capture_output=True, text=True).stdout.splitlines()
     except OSError:                                                # no fontconfig here
@@ -134,10 +138,10 @@ def others(own):
     return out
 
 
-def near(own):
+def near(own, known=None):
     """[(distance, name, letters most alike)], nearest first, for a design file."""
     mine, rows = drawn(own), []
-    for name, draw in others(own).items():
+    for name, draw in others(own, known).items():
         try:
             d, same = distance(mine, draw())
         except (OSError, ValueError, ZeroDivisionError):            # a font of signs, without these letters
@@ -152,7 +156,8 @@ def main(args):
         for name, p in designs().items():
             print(f"  {name + ':':11} {proportions(dna.load(p))}")
         return 0
-    rows = near(args[0])
+    known = designs(args[0])
+    rows = near(args[0], known)
     for d, name, same in rows[:5]:
         print(f"  {d:.3f} {name:18} most alike: {' '.join(same)}")
     if not rows or rows[0][0] >= CLOSE:
@@ -161,7 +166,7 @@ def main(args):
     print(f"  TOO NEAR {rows[0][1]}: at least {CLOSE} is wanted. Change its proportions (o, n, O, caps, X), not one letter")
     d = dna.load(args[0])
     print(f"  {d['name'] + ':':11} {proportions(d)}")
-    if rows[0][1] in (known := designs(args[0])):
+    if rows[0][1] in known:
         print(f"  {rows[0][1] + ':':11} {proportions(dna.load(known[rows[0][1]]))}")
     return 1
 

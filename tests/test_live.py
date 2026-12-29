@@ -6,9 +6,11 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import tempfile
 import tomllib
 import unittest
+from unittest import mock
 
 from forge import dna, font, italic, live, near, studio
 
@@ -116,7 +118,19 @@ class Live(unittest.TestCase):
             found = near.designs("fonts/mine.toml")
             self.assertEqual({os.path.realpath(p) for p in found.values()},
                              {os.path.realpath(f"fonts/{n}.toml") for n in ("other", "ragaz")} | {os.path.join(os.path.realpath(ROOT), "fonts", n.lower() + ".toml") for n in shipped})
-            self.assertEqual(len(found), 8)                       # a design with a shipped one's name hides neither
+            self.assertIn("Ragaz (shipped)", found)               # a design with a shipped one's name hides neither
+            for file, text in ("notes", "weight = 3"), ("slip", 'name = "Slip"\n[form]\na = "fancy"'):
+                with open(f"fonts/{file}.toml", "w") as f:
+                    f.write(text)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(near.designs("fonts/mine.toml"), found)
+            self.assertIn("not compared: fonts/slip.toml", out.getvalue())
+            self.assertNotIn("notes", out.getvalue())
+            shutil.copy(os.path.join(ROOT, "fonts", "detent.toml"), "fonts/mine.toml")
+            with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(near.subprocess, "run", side_effect=OSError):
+                self.assertEqual(near.main(["fonts/mine.toml"]), 1)
+            self.assertIn("TOO NEAR Detent", out.getvalue())
+            self.assertEqual(out.getvalue().count("Detent:  "), 2)
         with contextlib.chdir(ROOT):
             self.assertEqual(set(near.designs()), shipped)
 
