@@ -12,7 +12,7 @@ In Claude Code, run:
 /plugin install protofont --marketplace brendanciccone/protofont
 ```
 
-For Codex (experimental), run these in a terminal. It installs and runs, but has not yet been tried on a full brief.
+For Codex, run these in a terminal:
 
 ```
 codex plugin marketplace add brendanciccone/protofont
@@ -57,7 +57,7 @@ Sans serif only. No Greek or Cyrillic yet. Names are not checked against tradema
 
 ## Run it
 
-- **With Claude Code, or Codex (experimental):** [ask for a font](#ask-for-a-font). It follows [`docs/forge.md`](docs/forge.md), the
+- **With Claude Code or Codex:** [ask for a font](#ask-for-a-font). It follows [`docs/forge.md`](docs/forge.md), the
   whole method on a few pages; any other agent, or a person, can follow it too.
 - **In the browser:** `python -m forge studio` writes a page that holds the engine itself. Describe the font,
   take one of three directions drawn live, shape it with sliders or by saying what to change, and save
