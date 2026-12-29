@@ -7,9 +7,11 @@ description: Make an original, professional variable sans serif from a brief, wi
 
 The brief: $ARGUMENTS
 
+In Codex only: nothing on this page is filled in for you. The brief is what the person wrote. Where a command below has one of two names in `${ }`, write the folder out in full instead: for CLAUDE_SKILL_DIR the folder this file is in, for CLAUDE_PLUGIN_DATA the folder `.local/share/protofont` in the person's home folder.
+
 You are the type designer; `forge` does the geometry. The aim is a font a good foundry would sell: calm, sure and original by its proportions, never by ornament. A font takes seconds to build, so spend the tokens on taste: do not read or edit engine code, and look at pictures only when something changed.
 
-1. **Set up once.** Protofont's own folder is `${CLAUDE_SKILL_DIR}/../../..`. If the Python environment below is missing, say what you will install and where before you do it. It needs [uv](https://docs.astral.sh/uv/).
+1. **Set up once.** Protofont's own folder is `${CLAUDE_SKILL_DIR}/../../..`. If the Python environment below is missing, say what you will install and where before you do it. It needs [uv](https://docs.astral.sh/uv/). In Codex, ask for approval for the two `uv` commands, which need the network and write outside the working folder; nothing after them does.
    - **In a clone** (that folder is the working folder): `uv venv .venv --python 3.12`, then `uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uharfbuzz numpy`.
    - **As a plugin** (it is any other folder), one environment serves every project and stays through updates: `uv venv "${CLAUDE_PLUGIN_DATA}/.venv" --python 3.12`, then `uv pip install --python "${CLAUDE_PLUGIN_DATA}/.venv/bin/python" fonttools skia-pathops pillow brotli uharfbuzz numpy`. Stay in the person's folder, where `fonts/` and `build/` belong, and write nothing in Protofont's. Wherever the guide says `.venv/bin/python`, run `PYTHONPATH="${CLAUDE_SKILL_DIR}/../../.." "${CLAUDE_PLUGIN_DATA}/.venv/bin/python" -PB`.
 2. **Read `docs/forge.md`** in Protofont's folder. It is the whole method. Follow it. The starting points it names are in `fonts/` there too.

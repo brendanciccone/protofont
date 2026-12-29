@@ -1,6 +1,6 @@
 {
   "name": "protofont",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Describe a sans serif and get an original variable font, Light to Black, with its italic and a page that shows it off.",
   "author": { "name": "Brendan Ciccone" },
   "homepage": "https://github.com/brendanciccone/protofont#readme",

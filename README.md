@@ -12,8 +12,15 @@ In Claude Code, run:
 /plugin install protofont --marketplace brendanciccone/protofont
 ```
 
+For Codex, run these in a terminal:
+
+```
+codex plugin marketplace add brendanciccone/protofont
+codex plugin add protofont@protofont
+```
+
 You also need [uv](https://docs.astral.sh/uv/), which sets up Python the first time you make a font.
-A clone of this repository works too: open it in Claude Code.
+A clone of this repository works too: open it in Claude Code or Codex.
 
 ## Ask for a font
 
@@ -23,7 +30,7 @@ Ask in plain words, from any folder, or type the command:
 /protofont:new-font Make a font that's tall
 ```
 
-In a clone the command is `/new-font`. The font is made in the folder you are in.
+In a clone the command is `/new-font`. In Codex it is `$protofont:new-font`, in a clone too. The font is made in the folder you are in.
 
 Ask for something else and you get a different font. Each word in the picture above is one it made.
 
@@ -50,7 +57,7 @@ Sans serif only. No Greek or Cyrillic yet. Names are not checked against tradema
 
 ## Run it
 
-- **With Claude Code:** [ask for a font](#ask-for-a-font). It follows [`docs/forge.md`](docs/forge.md), the
+- **With Claude Code or Codex:** [ask for a font](#ask-for-a-font). It follows [`docs/forge.md`](docs/forge.md), the
   whole method on a few pages; any other agent, or a person, can follow it too.
 - **In the browser:** `python -m forge studio` writes a page that holds the engine itself. Describe the font,
   take one of three directions drawn live, shape it with sliders or by saying what to change, and save
@@ -94,7 +101,8 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 | `forge/check.py`, `near.py`, `proof.py`, `board.py`, `specimen.py` | the checks, originality, and the pictures and pages |
 | `studio/`, `forge/studio.py`, `forge/live.py` | the studio page and what it asks of the engine |
 | `docs/forge.md` | the method, from brief to finished font |
-| `.claude/skills/new-font/` | the `/new-font` command, in a clone and in the plugin |
-| `.claude-plugin/` | what makes this repository a Claude Code plugin |
-| `CLAUDE.md` | the rules for agents working on the engine |
+| `.claude/skills/new-font/` | the `new-font` skill, in a clone and in the plugin |
+| `.agents/skills/new-font` | a link to that skill, where Codex looks for it in a clone |
+| `.claude-plugin/` | what makes this repository a plugin, for Claude Code and Codex |
+| `CLAUDE.md` | the rules for agents working on the engine; `AGENTS.md` sends Codex there |
 
