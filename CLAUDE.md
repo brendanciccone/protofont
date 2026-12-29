@@ -26,7 +26,7 @@ A brief becomes an original variable sans serif. `forge/` is the engine: a desig
 
 - `forge/`: the engine. `dna.py` (what a design may set), `core.py` (strokes), `letters.py`, `forms.py`, `signs.py`, `latin.py`, `sets.py` (the drawing), `space.py`, `features.py`, `font.py`, `italic.py`, `check.py`, `near.py` (originality), `proof.py`, `board.py`, `specimen.py`, `live.py` and `studio.py` (the studio page).
 - `fonts/`: the designs. `studio/`: the page's own files. `docs/forge.md`: the method.
-- `.claude/skills/new-font/`: the one skill, for a clone (`/new-font`) and for the plugin (`/protofont:new-font`). `.claude-plugin/`: the plugin and its marketplace.
+- `.claude/skills/new-font/`: the one skill, for a clone (`/new-font`) and for the plugin (`/protofont:new-font`). `.agents/skills/new-font` is a link to it, for Codex in a clone, and `AGENTS.md` sends Codex to this file. `.claude-plugin/`: the plugin and its marketplace, for both tools.
 - `build/` and `local/` are ignored: builds, and scratch work.
 
 ## Conventions
