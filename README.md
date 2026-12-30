@@ -72,7 +72,7 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 .venv/bin/python -m forge make fonts/ragaz.toml       # the font, every check and a proof -> build/forge/ragaz/
 .venv/bin/python -m forge italic fonts/ragaz.toml     # its italic, after every make
 .venv/bin/python -m forge specimen fonts/ragaz.toml   # a page that presents it, to open or send
-.venv/bin/python -m forge.near fonts/ragaz.toml       # how far it stands from the fonts here and those on your computer
+.venv/bin/python -m forge.near fonts/ragaz.toml       # how far it stands from the fonts here, and from installed ones where there is fc-list
 .venv/bin/python -m forge board a.toml b.toml c.toml     # directions side by side
 .venv/bin/python -m forge proof fonts/ragaz.toml a g  # letters large
 .venv/bin/python -m forge forms                          # everything a design may set
@@ -85,7 +85,8 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 ## Rules
 
 - **No third-party fonts in the repository,** open source or not, and no outlines or images copied from them.
-  A new font is compared with the ones here and those on your own computer only to keep it apart from them.
+  A new font is compared with the ones here, and with those installed on your computer where `fc-list` can find them,
+  only to keep it apart from them.
 - **No font files or images in git.** `build/`, `local/` and `proofs/` are ignored.
   The two drawings on this page are outlines from Protofont's own fonts.
 - **Licences:** code under MIT (`LICENSE`), fonts under the SIL Open Font License (`OFL.txt`).

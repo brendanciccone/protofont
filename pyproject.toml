@@ -1,6 +1,6 @@
 [project]
 name = "protofont"
-version = "0.1.1"
+version = "0.1.2"
 description = "An AI font engine: an agent or a person writes a short design file, the engine draws, checks and builds the variable font."
 license = "MIT"
 requires-python = ">=3.12"

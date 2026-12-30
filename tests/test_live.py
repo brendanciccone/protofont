@@ -136,6 +136,17 @@ class Live(unittest.TestCase):
         with contextlib.chdir(ROOT):
             self.assertEqual(set(near.designs()), shipped)
 
+    def test_near_says_what_it_compared(self):
+        """A pass counts the designs and the installed fonts that were compared, and not a font that could not be drawn."""
+        gone = mock.Mock(stdout="/none/Gone.ttf: Gone:style=Regular\n")
+        for listed in {"side_effect": OSError}, {"return_value": gone}:
+            with contextlib.chdir(ROOT), contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(near.subprocess, "run", **listed):
+                self.assertEqual(near.main(["fonts/ragaz.toml"]), 0)
+            self.assertEqual(out.getvalue().splitlines()[-1], "  original: compared with 5 Protofont designs and 0 installed fonts")
+        with contextlib.chdir(ROOT), contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(near, "near", return_value=[(0.2, "Detent", ""), (0.3, "Some", "")]):
+            self.assertEqual(near.main(["fonts/ragaz.toml"]), 0)
+        self.assertIn("original: compared with 1 Protofont design and 1 installed font\n", out.getvalue())
+
     def test_a_start_brings_no_words(self):
         """A font started from a finished one does not take over the words that one is presented with."""
         self.assertFalse([d["name"] for d in studio.guide()["designs"] if "specimen" in d])
