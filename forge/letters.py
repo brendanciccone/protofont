@@ -160,7 +160,7 @@ class Pen:
         dt = T + H / 2
         r = min(-T * 0.92 + p.m.ov, x + V - x0) * (soft if p.m.form["tail"] == "shelf" else 1)
         if p.m.form["tail"] == "shelf":
-            return p.tube([(x + hv, y), (x + hv, dt), (x0, dt)], [V, H], (V + (x - x0) * 0.42, r))
+            return p.tube([(x + hv, y), (x + hv, dt), (x0, dt)], [V, H], (min(V + (x - x0) * 0.42, max(r, V) * 1.3), r))      # a wider corner sagged (31 Dec 2026)
         up = max(min(max(p.least(), -T * 0.77), -T - p.m.ov - p.m.X * 0.075), H * 1.15)   # clear of the bowl above it, and of its own foot
         return p.tube([(x + hv, y), (x + hv, dt), (x0 + hv, dt), (x0 + hv, 0)], [V, H, V],
                       [((x + V - x0) / 2, r), ((x + V - x0) / 2, min(r, up * (1.05 + p.m.cut / 75)))], end=(T + up, p.m.cut, 0))   # upright where it is cut level; a pen's cut finds it still turning
@@ -340,7 +340,12 @@ def glyphs(m):
     # a
     aw = max(scale("a", o * 0.88), 2 * V + o * (0.24 if m.slender else 0.20))
     if F["a"] == "single":
-        put("a", "os", 0, b, right, p.stem(b - V, 0, half if bare else X, 0 if bare else m.top))
+        foot = p.stem(b - V, 0, half if bare else X, 0 if bare else m.top)
+        if bare:                                                   # where the bowl all but reaches the line beside the stem, its foot runs on to the bowl, or a nick is left there (31 Dec 2026)
+            lift = lowest(right[0], b - V)
+            far = max(b / 2, b - V * (1 + max(0, min(1, (40 - lift) / 24))))       # the bowl's lowest point at most
+            foot = poly((b, 0), (b, half), (b - V, half), (b - V, lift + H * 0.5), (far, lift + H * 0.5), (far, 0))
+        put("a", "os", 0, b, right, foot)
     else:
         pa = Pen(m, V, max(H * (1 - 0.125 * p.full) - 1.5 * max(0, H - X * 0.245), H * 0.885), J)      # three level strokes and two whites: thinner where they crowd, as in a small a, but never under 0.885, or it looks light
         ha = pa.H
@@ -451,14 +456,14 @@ def glyphs(m):
     vee = lambda w, h, t=D: (limb(w / 2 - q * 0.16, 0, q * 1.02, h, t, 1), limb(w / 2 + q * 0.16, 0, w - q * 1.02, h, t, -1))
     deep = 0.24 * m.notch + 0.0018 * max(0, m.V - 86) * (1 - m.notch)     # how much of itself a diagonal loses where it meets another: a heavy one 0.11, or its corner clogs
 
-    def limb(x0, y0, x1, y1, t, side0=0, side1=0):
-        """diag, its ends thinned from the right (1) or the left (-1) where they meet another stroke."""
+    def limb(x0, y0, x1, y1, t, side0=0, side1=0, over=0.32):
+        """diag, its ends thinned from the right (1) or the left (-1) where they meet another stroke; over: the share of its height, from the top, that thins."""
         dx, dy = x1 - x0, y1 - y0
         a = t * pen(dx, dy) * math.hypot(dx, dy) / abs(dy)
         z = a * deep                                               # in a condensed face too: with half of it M, W and w filled up where their strokes meet (two of three reviewers, 22 Dec 2026)
 
-        def edge(s, at=0.32):                                      # one side, foot to top: straight, or by a notch straight but for its thinned ends
-            e = [(x0 + dx * u + s * a / 2, y0 + dy * u) for u in ((0, at, 1 - at, 1) if m.notch else (0, 1))]
+        def edge(s):                                               # one side, foot to top: straight, or by a notch straight but for its thinned ends
+            e = [(x0 + dx * u + s * a / 2, y0 + dy * u) for u in ((0, min(0.32, (1 - over) / 2), 1 - over, 1) if m.notch else (0, 1))]
             return [(e[0][0] - s * z * (side0 == s), y0), *e[1:-1], (e[-1][0] - s * z * (side1 == s), y1)]
         return poly(*edge(1), *reversed(edge(-1)))
 
@@ -585,7 +590,9 @@ def glyphs(m):
     # A spurred G's bowl runs on up inside the stem, as far as its bar's top: with so tall a corner it leaves the line sooner, and
     # what stands beside its spur is a notch, not a nick (panel, 22 Dec 2026).
     stemmed = lambda back: P.cee(gw, -ov, C + ov, [(gw - gr, gb)], min(Ry, gb - Hb / 2 + ov), back) + [rect(gw * 0.55, gb - Hb, gw, gb)]
-    G = gees(0)
+    # Without a spur its curve runs on up to the top of the bar, as round on the right as on the left. Ended under the bar, it was
+    # squashed there and bulged like a jaw, the heavier the more (owner's note, 31 Dec 2026).
+    G = gees(0) if F["G"] == "hook" else P.cee(gw, -ov, C + ov, [(gw - gr, gb)], min(Ry, gb + ov)) + [rect(gw * 0.55, gb - Hb, gw - gr, gb)]
     foot_ = V * (1 - 0.18 * big - 0.14 * m.heavy)                  # the foot of its spur, narrower as the stem grows
     if F["G"] == "hook" and not hasattr(m, "footed"):              # and the bowl leaves the line sooner, so that a notch 0.10 of the height stays between them, or as much of it as 0.05 of the width gives: a lower one looks like a nick (panel, 22 Dec 2026)
         G = next((g for g in (stemmed(b / 100) for b in range(6)) if lowest(g[0], gw - foot_) >= C * 0.10), stemmed(0.05))
@@ -663,7 +670,8 @@ def glyphs(m):
         put("M", "dd", 0, mw, limb(hv, 0, sp + hv, C, V * 0.97), limb(mw - hv, 0, mw - sp - hv, C, V * 0.97),
             limb(mw / 2 - q * 0.24, 0, ends[0], C, CD * 0.88, 1, -1), limb(mw / 2 + q * 0.24, 0, mw - ends[1], C, CD * 0.88, -1, 1))
     ax = q * 1.02 + (Av / 2 - q * 1.26) * ay / C                   # the middle of its leg there
-    put("A", "dd", 0, Av, limb(q * 1.02, 0, Av / 2 - q * 0.24, C, CD, 0, 1), limb(Av - q * 1.02, 0, Av / 2 + q * 0.24, C, CD, 0, -1), rect(ax, ay - H * 0.47, Av - ax, ay + H * 0.47))
+    legs = 1 - ay / C                                              # notched, they thin from the bar up: from higher, a Black's white ended in a needle (31 Dec 2026)
+    put("A", "dd", 0, Av, limb(q * 1.02, 0, Av / 2 - q * 0.24, C, CD, 0, 1, legs), limb(Av - q * 1.02, 0, Av / 2 + q * 0.24, C, CD, 0, -1, legs), rect(ax, ay - H * 0.47, Av - ax, ay + H * 0.47))
     if F["A"] == "round":
         aw = max(U * 0.98, 2 * V + 120)
         put("A", "ss", 0, aw, P.tube([(hv, 0), (hv, Ct), (aw - hv, Ct), (aw - hv, 0)], [V, H, V], (aw / 2, min(Ry, C * 0.44))), rect(hv, mid(0.40) - hh, aw - hv, mid(0.40) + hh))
