@@ -6,13 +6,17 @@
 
 ## Install
 
-In Claude Code, run:
+Protofont is a plugin for Claude Code and for Codex. Install it from the desktop app or from a terminal.
+
+**In the desktop app,** Claude Code or Codex: open the plugins, add `brendanciccone/protofont` as a marketplace, then install Protofont from it.
+
+**In a terminal, for Claude Code:** start `claude`, then type:
 
 ```
 /plugin install protofont --marketplace brendanciccone/protofont
 ```
 
-For Codex, run these in a terminal:
+**In a terminal, for Codex:** run these before you start `codex`:
 
 ```
 codex plugin marketplace add brendanciccone/protofont
@@ -24,13 +28,14 @@ A clone of this repository works too: open it in Claude Code or Codex.
 
 ## Ask for a font
 
-Ask in plain words, from any folder, or type the command:
+Ask in plain words, from any folder, in the app or in a terminal. Or type the command:
 
-```
-/protofont:new-font Make a font that's tall
-```
+| | Plugin | Clone |
+|---|---|---|
+| Claude Code | `/protofont:new-font Make a font that's tall` | `/new-font Make a font that's tall` |
+| Codex | `$protofont:new-font Make a font that's tall` | the same |
 
-In a clone the command is `/new-font`. In Codex it is `$protofont:new-font`, in a clone too. The font is made in the folder you are in.
+The font is made in the folder you are in.
 
 Ask for something else and you get a different font. Each word in the picture above is one it made.
 
