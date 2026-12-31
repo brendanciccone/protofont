@@ -12,7 +12,7 @@ In Claude Code, run:
 /plugin install protofont --marketplace brendanciccone/protofont
 ```
 
-For Codex, run these in a terminal:
+For Codex, run:
 
 ```
 codex plugin marketplace add brendanciccone/protofont
@@ -72,7 +72,7 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 .venv/bin/python -m forge make fonts/ragaz.toml       # the font, every check and a proof -> build/forge/ragaz/
 .venv/bin/python -m forge italic fonts/ragaz.toml     # its italic, after every make
 .venv/bin/python -m forge specimen fonts/ragaz.toml   # a page that presents it, to open or send
-.venv/bin/python -m forge.near fonts/ragaz.toml       # how far it stands from the fonts here, and from installed ones where there is fc-list
+.venv/bin/python -m forge.near fonts/ragaz.toml       # how original it is
 .venv/bin/python -m forge board a.toml b.toml c.toml     # directions side by side
 .venv/bin/python -m forge proof fonts/ragaz.toml a g  # letters large
 .venv/bin/python -m forge forms                          # everything a design may set
@@ -81,15 +81,6 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 ```
 
 `make` ends with `every check passes` or names the letters and weights that fail.
-
-## Rules
-
-- **No third-party fonts in the repository,** open source or not, and no outlines or images copied from them.
-  A new font is compared with the ones here, and with those installed on your computer where `fc-list` can find them,
-  only to keep it apart from them.
-- **No font files or images in git.** `build/`, `local/` and `proofs/` are ignored.
-  The two drawings on this page are outlines from Protofont's own fonts.
-- **Licences:** code under MIT (`LICENSE`), fonts under the SIL Open Font License (`OFL.txt`).
 
 ## Layout
 
@@ -107,3 +98,6 @@ uv pip install --python .venv/bin/python fonttools skia-pathops pillow brotli uh
 | `.claude-plugin/` | what makes this repository a plugin, for Claude Code and Codex |
 | `CLAUDE.md` | the rules for agents working on the engine; `AGENTS.md` sends Codex there |
 
+## License
+
+The code is under [MIT](LICENSE). The fonts are under the [SIL Open Font License](OFL.txt).

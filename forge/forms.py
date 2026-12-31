@@ -38,13 +38,16 @@ def redraw(m, put, out, p, limb):
     if F["G"] == "open":
         w = wide("G")
         y = C * (0.435 + (m.waist - 0.5) * 0.5)                    # the top of its bar
+        lack = max(C * 0.13 - (y - 2 * P.H + ov), 0)               # as under the plain G's: a Black's bar all but met its foot (31 Dec 2026)
+        bar = P.H - min(lack * 0.55, P.H * 0.22)
+        y += min(lack - P.H + bar, C * 0.045)
         r = [(w / 2, P.ry(C + 2 * ov))] * 4
         side = r[0][1] - ov                                        # where its curve turns straight: a cut a hair above would land there
         y = side + 5.2 if 0 < y - side < 5.2 else y
         q = P.RV / 2
         far = max(w * 0.46 - 2 * q, min((w - 4 * q) * 0.55, C * 0.11))      # how far its bar stands into the white: over half of a narrow one, or it is a small step on the side, not a bar (panel, 26 Dec 2026)
         put("G", "ox", 0, w, P.tube([(w - q, C / 2), (w - q, C + ov - P.hh), (q, C + ov - P.hh), (q, P.hh - ov), (w - q, P.hh - ov), (w - q, C / 2)],
-                                    [P.V, P.H, P.V, P.H, P.V], r, start=(C + ov - P.reach(C + 2 * ov, 0.33, 0.14), m.cut, C * 0.07), end=((w, y), 0)), rect(w - 2 * q - far, y - P.H, w - q, y))
+                                    [P.V, P.H, P.V, P.H, P.V], r, start=(C + ov - P.reach(C + 2 * ov, 0.33, 0.14), m.cut, C * 0.07), end=((w, y), 0)), rect(w - 2 * q - far, y - bar, w - q, y))
     if F["seven"] != "plain":
         seven(m, put, out, fig)
     for g, h, t in ("w", X, m.D * 0.93), ("W", C, m.D * 1.05 * 0.92):
@@ -142,7 +145,8 @@ def unclosed(m, put, w, p):
     put("ampersand", "od", 0, w,
         stroke([N(r - hv, end - 36, 90, V), N((l + r) / 2, top - hh, 180, H), N(*side, 270, V), N(*add(foot_, (w * 0.27 - foot_[0], C * 0.60), 0.86), deg, D), N(*foot_, deg, D, True)], max(m.k * 0.97, 0.55),
                start=(end, m.cut), end=((0, 0), 0)),
-        stroke([N(w * 0.42, C * 0.525, 200, H), N(hv, C * 0.235, 270, V), N(w * 0.41, hh - ov, 0, H), N(w * 0.945 - hv * 0.8, C * 0.52, 82, V)], max(m.k * 0.97, 0.55), end=((0, C * 0.455), 0)))
+        stroke([N(w * 0.27 + (foot_[0] - w * 0.27) * 0.125 + D * 0.12, C * 0.525, 200, H),      # it starts inside the other stroke, or a corner of it shows on the far side (31 Dec 2026)
+                N(hv, C * 0.235, 270, V), N(w * 0.41, hh - ov, 0, H), N(w * 0.945 - hv * 0.8, C * 0.52, 82, V)], max(m.k * 0.97, 0.55), end=((0, C * 0.455), 0)))
 
 
 # ---------------------------------------------------------------- flared ends

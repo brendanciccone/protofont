@@ -248,8 +248,10 @@ class Marks:
         m = s.m
         t, d = s.t, s.deep * 0.96
         w = 0.20 * m.o + 0.38 * m.V
-        return stroke([N(-t * 0.62, m.H * 0.42, 236, t * 0.92), N(-w + t / 2, -d * 0.54, 270, t), N(t * 0.85, -d + t * 0.43, 0, t * 0.86)],
-                      m.k, m.ki, end=((t * 0.14, -d + t * 0.43), 90 - m.cut * 0.5))
+        f = max(0, min(1, (t - 62) / 38))                          # 1 in a Black: a thinner foot and a shorter reach, or the inside of its turn is a hard corner (31 Dec 2026)
+        w, e = w * (1 - 0.12 * f), t * (0.86 - 0.24 * f)
+        return stroke([N(-t * 0.62, m.H * 0.42, 236, t * (0.92 - 0.06 * f)), N(-w + t / 2, -d * 0.54, 270, t * (1 - 0.06 * f)), N(t * 0.85, -d + e / 2, 0, e)],
+                      m.k, m.ki, end=((t * 0.14, -d + e / 2), 90 - m.cut * 0.5))
 
     def wedge(s):
         """The caron beside a tall letter: like an apostrophe, its left edge on x = 0 and its top on y = 0."""
@@ -505,10 +507,10 @@ def specials(m, G, k):
     ew = H * 0.88                                                  # the ascender leaves the bowl's side and leans over to the left, the bar across its middle
     cx, cy, lean = w * 0.50, X + (A - X) * 0.50, 148
     tip = (cx - (A - cy) / math.tan(math.radians(180 - lean)) * 0.96, A)
-    foot = xh * (0.60 + 0.42 * m.flat)
+    foot = xh * (0.52 + 0.50 * m.flat)
     b, r = (w * 0.37, w * 0.145), t * 0.84
     put("eth", "oo", 0, w, p.ring(0, -ov, w, xh + ov), stroke(
-        [N(w - hv, xh * 0.46, 90, V), N(w - hv, foot, 90, V, True), N(cx, cy, lean, ew), N(tip[0] - 40, A + 40 * math.tan(math.radians(180 - lean)), lean, ew, True)], m.k, m.ki,
+        [N(w - hv, xh * 0.50, 90, V), N(w - hv, foot, 90, V, True), N(cx, cy, lean, ew), N(tip[0] - 40, A + 40 * math.tan(math.radians(180 - lean)), lean, ew, True)], m.k, m.ki,
         end=(tip, 90 - m.cut * 0.4)),
         slab((cx - b[0], cy - b[1]), (cx + b[0], cy + b[1]), r, (0, 1), (0, 1)), right="o")
     g = G["p"]
@@ -518,11 +520,14 @@ def specials(m, G, k):
     put("Thorn", "so", 0, B, P.stem(0, 0, C), P.tube([(chv, hi - chh), (B - chv, hi - chh), (B - chv, lo + chh), (chv, lo + chh)], [ch, cv, ch],
                                                     (B * 0.5, P.ry(hi - lo))), left="D")
     w = V + n * 0.86
-    ym, u, nx = X * 0.575, w * 0.055, V + (w - 2 * V) * 0.34
+    # The lower bowl's corners are at most 1.25 times as wide as high: wider, a Black's low bowl ran out to a nose, like a jaw. Where
+    # strokes crowd its top stands higher, for the same reason (31 Dec 2026).
+    ym, u, nx = X * (0.575 + 0.055 * p.full), w * 0.055, V + (w - 2 * V) * 0.34
     f1, f2 = A + ov - ym + hh, ym + hh + ov
+    turn = min((w - nx) * 0.86, max(p.ry(f2) * 1.25, V * 1.35))
     put("germandbls", "so", 0, w, p.tube([(hv, 0), (hv, A + ov - hh), (w - u - hv, A + ov - hh), (w - u - hv, ym), (nx, ym)], [V, H, V, H],
                                          [((w - u) / 2, p.ry(f1) * 1.05), ((w - u) / 2, p.ry(f1)), ((w - u - nx) * 0.86, p.ry(f1))]),
-        p.tube([(nx, ym), (w - hv, ym), (w - hv, yb), (nx - H * 0.12, yb)], [H, V, H], ((w - nx) * 0.86, p.ry(f2))), left="h")
+        p.tube([(nx, ym), (w - hv, ym), (w - hv, yb), (nx - H * 0.12, yb)], [H, V, H], (turn, p.ry(f2))), left="h")
     w = G["B"].x1 * 1.14
     ym, nx, xr = C * 0.565, w * 0.42, w * 0.93
     a = across(D * 0.93, xr - nx, C - ch - ym - chh)
@@ -544,7 +549,7 @@ def specials(m, G, k):
         put("f" + g, "xs", f.x0, d + G[g].x1, f.cons, [moved(c, d) for c in G[g].cons], left="f", right=g)
 
     # ---------------------------------------- eng, kra, long s, digraphs
-    like("eng", "n", p.hook(n - V, n - 2 * V - n * 0.22, X * 0.4), base=None, left="n", right="n")
+    like("eng", "n", p.hook(n - V, n - 2 * V - n * (0.34 - 0.12 * m.heavy), X * 0.4), base=None, left="n", right="n")
     U = G["N"].x1
     cn = cv * lighter(m)                                           # its hook goes on from the N's own upright
     like("Eng", "N", Pen(m, cn, P.H, P.J).hook(U - cn, U - 2 * cv - n * 0.32, C * 0.4), base=None, left="N", right="N")

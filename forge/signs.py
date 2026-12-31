@@ -506,7 +506,8 @@ def currency(m, P, f):
     # sterling
     x = f * 0.20
     r = (f * 0.97 - x) / 2
-    put("sterling", "xx", 0, f, P.tube([(f * 0.97 - hv, C * 0.6), (f * 0.97 - hv, Ct), (x + hv, Ct), (x + hv, hh)], [V, H, V], (r, P.ry(C) * 0.62), start=(top - P.reach(C, 0.32, 0.25), m.cut)),
+    v = min(V, r * 0.76)                                           # its two uprights leave a quarter of its width white between them: a narrow Black's met (31 Dec 2026)
+    put("sterling", "xx", 0, f, P.tube([(f * 0.97 - v / 2, C * 0.6), (f * 0.97 - v / 2, Ct), (x + v / 2, Ct), (x + v / 2, hh)], [v, H, v], (r, P.ry(C) * 0.62), start=(top - P.reach(C, 0.32, 0.25), m.cut)),
         rect(0, 0, f, H), rect(0, C * 0.44 - t / 2, f * 0.80, C * 0.44 + t / 2))
     # yen
     w, ya, v = f * 1.12, C * 0.43, V * 0.96
@@ -518,7 +519,8 @@ def currency(m, P, f):
     w, x = f * 1.12, f * 0.12
     s = C * 0.095 + t * 0.10
     c = P.cee(w - x, -ov, top)
-    put("Euro", "xx", 0, w, shift(c, x), *[rect(0, C / 2 + d * s - t * 0.45, x + (w - x) * 0.72, C / 2 + d * s + t * 0.45) for d in (-1, 1)])
+    far = min(x + (w - x) * 0.72, w - P.RV - max(24, w * 0.045))     # its bars stop short of the two ends: a wide Black's ran into them (31 Dec 2026)
+    put("Euro", "xx", 0, w, shift(c, x), *[rect(0, C / 2 + d * s - t * 0.45, far, C / 2 + d * s + t * 0.45) for d in (-1, 1)])
     # the general currency sign
     w, t2 = f * 0.98, thin(H, 0.84)
     r, c, e = w * 0.36, w / 2, w * 0.5
